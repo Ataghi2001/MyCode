@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b111e" />
+    <title>Nexus Engineering Calculator</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Nexus home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>
+            <strong>NEXUS</strong>
+            <small>ENGINEERING CALCULATOR</small>
+          </span>
+        </a>
+        <div class="topbar-tools">
+          <span class="api-status"><i></i> API ONLINE</span>
+          <span class="shortcut-hint"><kbd>⌘</kbd><kbd>K</kbd> shortcuts</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="calculator-card" aria-label="Engineering calculator">
+          <div class="card-heading">
+            <div>
+              <div class="eyebrow"><span class="live-dot"></span> PRECISION MODE · 64 BIT</div>
+              <h1>Engineering calculator</h1>
+              <p>Fast, precise calculations for technical work.</p>
+            </div>
+            <button class="icon-button" id="clear-history" title="Clear history" aria-label="Clear history">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
+            </button>
+          </div>
+
+          <div class="display-panel">
+            <div class="display-topline">
+              <span id="display-label">READY FOR INPUT</span>
+              <span class="display-api">POST /api/calc</span>
+            </div>
+            <div class="expression-line" id="expression-display">0</div>
+            <div class="result-line"><span id="result-display">0</span><button id="copy-result" class="copy-button" title="Copy result" aria-label="Copy result">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+            </button></div>
+            <div class="display-footline"><span id="display-meta">Enter an expression to begin</span><span id="angle-readout">DEG</span></div>
+          </div>
+
+          <div class="mode-row">
+            <div class="segmented-control" aria-label="Angle mode">
+              <button data-angle="DEG" class="angle-button active">DEG</button>
+              <button data-angle="RAD" class="angle-button">RAD</button>
+              <button data-angle="GRAD" class="angle-button">GRAD</button>
+            </div>
+            <div class="key-hint"><span>Tip</span> Use <kbd>Enter</kbd> to calculate</div>
+          </div>
+
+          <div class="function-strip" aria-label="Common functions">
+            <button data-value="sin(" class="function-key">sin</button>
+            <button data-value="cos(" class="function-key">cos</button>
+            <button data-value="tan(" class="function-key">tan</button>
+            <button data-value="log(" class="function-key">log</button>
+            <button data-value="ln(" class="function-key">ln</button>
+            <button data-value="sqrt(" class="function-key">√</button>
+            <button data-value="(" class="function-key">( )</button>
+          </div>
+
+          <div class="keypad" aria-label="Calculator keypad">
+            <button data-action="memory-clear" class="key key-memory">MC</button>
+            <button data-action="memory-recall" class="key key-memory">MR</button>
+            <button data-action="memory-add" class="key key-memory">M+</button>
+            <button data-action="memory-subtract" class="key key-memory">M−</button>
+            <button data-action="clear" class="key key-danger">AC</button>
+            <button data-action="delete" class="key key-utility" aria-label="Delete last character">⌫</button>
+
+            <button data-value="7" class="key">7</button>
+            <button data-value="8" class="key">8</button>
+            <button data-value="9" class="key">9</button>
+            <button data-value="/" class="key key-operator">÷</button>
+            <button data-value="%" class="key key-operator">%</button>
+            <button data-value="^" class="key key-operator">xʸ</button>
+
+            <button data-value="4" class="key">4</button>
+            <button data-value="5" class="key">5</button>
+            <button data-value="6" class="key">6</button>
+            <button data-value="*" class="key key-operator">×</button>
+            <button data-value="pi" class="key key-constant">π</button>
+            <button data-value="e" class="key key-constant">e</button>
+
+            <button data-value="1" class="key">1</button>
+            <button data-value="2" class="key">2</button>
+            <button data-value="3" class="key">3</button>
+            <button data-value="-" class="key key-operator">−</button>
+            <button data-value="ans" class="key key-constant">ANS</button>
+            <button data-value="factorial(" class="key key-operator" title="Factorial">!</button>
+
+            <button data-value="0" class="key key-zero">0</button>
+            <button data-value="." class="key">.</button>
+            <button data-value="+" class="key key-operator">+</button>
+            <button data-action="equals" class="key key-equals">=</button>
+          </div>
+
+          <div class="supported-note"><span class="note-icon">i</span> Supported: sin, cos, tan, asin, acos, atan, log, ln, sqrt, cbrt, abs, exp, floor, ceil, hypot</div>
+        </section>
+
+        <aside class="insights-panel">
+          <div class="aside-heading">
+            <div><div class="eyebrow">WORKSPACE</div><h2>Recent activity</h2></div>
+            <span class="history-count" id="history-count">0</span>
+          </div>
+          <div class="history-list" id="history-list">
+            <div class="empty-state"><span class="empty-glyph">⌁</span><strong>No calculations yet</strong><span>Your recent results will appear here.</span></div>
+          </div>
+
+          <div class="constants-section">
+            <div class="section-label">QUICK CONSTANTS</div>
+            <div class="constant-grid">
+              <button class="constant-card" data-value="pi"><span class="constant-symbol">π</span><span><strong>Pi</strong><small>3.14159265</small></span></button>
+              <button class="constant-card" data-value="e"><span class="constant-symbol">e</span><span><strong>Euler's</strong><small>2.71828182</small></span></button>
+              <button class="constant-card" data-value="299792458"><span class="constant-symbol">c</span><span><strong>Light speed</strong><small>299,792,458 m/s</small></span></button>
+              <button class="constant-card" data-value="9.80665"><span class="constant-symbol">g</span><span><strong>Gravity</strong><small>9.80665 m/s²</small></span></button>
+            </div>
+          </div>
+
+          <div class="aside-footer">
+            <div class="footer-icon">⌘</div>
+            <div><strong>API ready</strong><span>Build on the same calculation engine at <code>/api/calc</code>.</span></div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="page-footer"><span>NEXUS SYSTEMS</span><span>DESIGNED FOR PRECISION <i></i> v1.0.0</span></footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
