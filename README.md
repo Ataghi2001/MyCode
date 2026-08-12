@@ -70,4 +70,4 @@ requirements.txt    Python dependencies
 
 ## License
 
-Add your preferred license before distributing the project publicly.
+✌️
